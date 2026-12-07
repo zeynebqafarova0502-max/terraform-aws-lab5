@@ -7,7 +7,7 @@ variable "region" {
 variable "project_name" {
   description = "Resurs adlarinda istifade olunan prefiks"
   type        = string
-  default     = "zeyneb-lab5"
+  default     = "zeyneb-lab5-v2"
 }
 
 variable "vpc_cidr" {
