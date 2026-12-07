@@ -1,31 +1,43 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
 
 provider "aws" {
-  region = var.aws_region
+  region = var.region
 }
 
 resource "aws_vpc" "main" {
-  cidr_block = "10.0.0.0/16"
-
-  tags = {
-    Name = "Lab5-VPC"
-  }
+  cidr_block = var.vpc_cidr
+  tags = { Name = "${var.project_name}-vpc" }
 }
 
 resource "aws_subnet" "main" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.1.0/24"
-
-  tags = {
-    Name = "Lab5-Subnet"
-  }
+  cidr_block = var.subnet_cidr
+  tags = { Name = "${var.project_name}-subnet" }
 }
 
 resource "aws_security_group" "main" {
-  name        = "Lab5-Security-Group"
-  description = "Security group for Lab 5"
+  name        = "${var.project_name}-sg"
+  description = "Lab 5 security group"
   vpc_id      = aws_vpc.main.id
 
-  tags = {
-    Name = "Lab5-SG"
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 }
