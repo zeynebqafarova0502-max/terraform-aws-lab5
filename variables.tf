@@ -1,5 +1,7 @@
-variable "aws_region" {
-  description = "AWS region"
-  type        = string
-  default     = "eu-north-1"
+terraform {
+  backend "s3" {
+    bucket = "terraform-state-adin-lab5"
+    key    = "lab5/terraform.tfstate"
+    region = "eu-north-1"
+  }
 }
