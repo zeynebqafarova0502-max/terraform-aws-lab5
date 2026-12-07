@@ -1,4 +1,4 @@
-variable "aws_region" {
+variable "region" {
   description = "AWS regionu"
   type        = string
   default     = "eu-north-1"
